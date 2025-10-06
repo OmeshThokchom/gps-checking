@@ -466,6 +466,11 @@
                 
                 // Keep only recent positions (last 30 seconds)
                 positionHistory = positionHistory.filter(pos => Date.now() - pos.timestamp < 30000);
+
+                // If no recent positions, do not update map to avoid errors
+                if (positionHistory.length === 0) {
+                    return;
+                }
                 
                 // Calculate weighted average based on accuracy
                 let totalWeight = 0;
